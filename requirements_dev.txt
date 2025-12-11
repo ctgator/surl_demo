@@ -1,0 +1,17 @@
+pulumi>=3.0.0,<4.0.0
+pulumi-aws>=6.0.2,<7.0.0
+uvicorn
+debugpy
+fastapi
+sqlalchemy
+pydantic
+PyJWT
+passlib
+pulumi
+python-multipart
+pytest
+httpx
+boto3
+icecream
+requests
+psycopg2-binary

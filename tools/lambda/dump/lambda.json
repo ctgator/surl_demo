@@ -1,0 +1,96 @@
+{
+    "Functions": [
+        {
+            "FunctionName": "ImageServer",
+            "FunctionArn": "arn:aws:lambda:us-east-1:644254486605:function:ImageServer",
+            "Role": "arn:aws:iam::644254486605:role/robackLambdaRole-e7eb2a0",
+            "CodeSize": 0,
+            "Description": "",
+            "Timeout": 10,
+            "MemorySize": 128,
+            "LastModified": "2024-12-30T16:24:51.000+0000",
+            "CodeSha256": "9c24bdb156fc18911c39f293270b41fd407514f35e1574be845c8d177118a99a",
+            "Version": "$LATEST",
+            "VpcConfig": {
+                "SubnetIds": [
+                    "subnet-0386f30881e6a100c",
+                    "subnet-0f889f2df42c27aa8",
+                    "subnet-038909ca9fa9ba2bc"
+                ],
+                "SecurityGroupIds": [
+                    "sg-046e696de6d21cb64"
+                ],
+                "VpcId": "vpc-04a10d7eadb270e98",
+                "Ipv6AllowedForDualStack": false
+            },
+            "Environment": {
+                "Variables": {
+                    "PYTHONUNBUFFERED": "1",
+                    "DB_ENDPOINT": "roback-demo-dbb9acf5f.cxogquamyt8h.us-east-1.rds.amazonaws.com:5432",
+                    "DB_USER": "robackdemoadmin",
+                    "BUCKET_NAME": "roback-demo-bucket-7cab192",
+                    "DB_PASSWORD": "SecurePassword123!"
+                }
+            },
+            "TracingConfig": {
+                "Mode": "PassThrough"
+            },
+            "RevisionId": "1c1ecac8-d070-4a21-baed-fd9ccde16b71",
+            "PackageType": "Image",
+            "Architectures": [
+                "x86_64"
+            ],
+            "EphemeralStorage": {
+                "Size": 512
+            },
+            "SnapStart": {
+                "ApplyOn": "None",
+                "OptimizationStatus": "Off"
+            },
+            "LoggingConfig": {
+                "LogFormat": "Text",
+                "LogGroup": "/aws/lambda/ImageServer"
+            }
+        },
+        {
+            "FunctionName": "fastapi-lambda-376d183",
+            "FunctionArn": "arn:aws:lambda:us-east-1:644254486605:function:fastapi-lambda-376d183",
+            "Role": "arn:aws:iam::644254486605:role/robackLambdaRole-e7eb2a0",
+            "CodeSize": 0,
+            "Description": "",
+            "Timeout": 10,
+            "MemorySize": 128,
+            "LastModified": "2024-12-29T19:52:30.000+0000",
+            "CodeSha256": "6b58a84fc01471d7486dd18b48f54aba65c7c9045f39decf86ed196641f1c108",
+            "Version": "$LATEST",
+            "Environment": {
+                "Variables": {
+                    "PYTHONUNBUFFERED": "1",
+                    "DB_ENDPOINT": "roback-demo-dbb9acf5f.cxogquamyt8h.us-east-1.rds.amazonaws.com:5432",
+                    "DB_USER": "robackdemoadmin",
+                    "BUCKET_NAME": "roback-demo-bucket-7cab192",
+                    "DB_PASSWORD": "SecurePassword123!"
+                }
+            },
+            "TracingConfig": {
+                "Mode": "PassThrough"
+            },
+            "RevisionId": "833dfebf-1efc-4bcc-b8f9-2f3eb9ef83c5",
+            "PackageType": "Image",
+            "Architectures": [
+                "x86_64"
+            ],
+            "EphemeralStorage": {
+                "Size": 512
+            },
+            "SnapStart": {
+                "ApplyOn": "None",
+                "OptimizationStatus": "Off"
+            },
+            "LoggingConfig": {
+                "LogFormat": "Text",
+                "LogGroup": "/aws/lambda/fastapi-lambda-376d183"
+            }
+        }
+    ]
+}

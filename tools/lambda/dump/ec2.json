@@ -1,0 +1,160 @@
+{
+    "SecurityGroups": [
+        {
+            "Description": "Allow inbound access from home IP",
+            "GroupName": "roback-demo-sg-cc4abe3",
+            "IpPermissions": [
+                {
+                    "FromPort": 5432,
+                    "IpProtocol": "tcp",
+                    "IpRanges": [
+                        {
+                            "CidrIp": "32.218.5.175/32",
+                            "Description": "Allow PostgreSQL access from home"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [],
+                    "ToPort": 5432,
+                    "UserIdGroupPairs": []
+                }
+            ],
+            "OwnerId": "644254486605",
+            "GroupId": "sg-072083ab4f30faa86",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [],
+                    "UserIdGroupPairs": []
+                }
+            ],
+            "VpcId": "vpc-04a10d7eadb270e98"
+        },
+        {
+            "Description": "Created by lambda console",
+            "GroupName": "lambda-rds-1",
+            "IpPermissions": [],
+            "OwnerId": "644254486605",
+            "GroupId": "sg-046e696de6d21cb64",
+            "IpPermissionsEgress": [
+                {
+                    "FromPort": 5432,
+                    "IpProtocol": "tcp",
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [],
+                    "ToPort": 5432,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Egress rule for allowing lambda function to connect to rds db",
+                            "GroupId": "sg-0099b2d88f3f20f8f",
+                            "UserId": "644254486605"
+                        }
+                    ]
+                }
+            ],
+            "VpcId": "vpc-04a10d7eadb270e98"
+        },
+        {
+            "Description": "Allow inbound access from home IP",
+            "GroupName": "roback-dev-sg-3b0dfdf",
+            "IpPermissions": [
+                {
+                    "FromPort": 5432,
+                    "IpProtocol": "tcp",
+                    "IpRanges": [
+                        {
+                            "CidrIp": "32.218.5.175/32",
+                            "Description": "Allow PostgreSQL access from home"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [],
+                    "ToPort": 5432,
+                    "UserIdGroupPairs": []
+                }
+            ],
+            "OwnerId": "644254486605",
+            "GroupId": "sg-0543883a95ffedeb0",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [],
+                    "UserIdGroupPairs": []
+                }
+            ],
+            "VpcId": "vpc-04a10d7eadb270e98"
+        },
+        {
+            "Description": "Created by lambda console",
+            "GroupName": "rds-lambda-1",
+            "IpPermissions": [
+                {
+                    "FromPort": 5432,
+                    "IpProtocol": "tcp",
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [],
+                    "ToPort": 5432,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "Ingress rule for allowing lambda function to connect to rds db",
+                            "GroupId": "sg-046e696de6d21cb64",
+                            "UserId": "644254486605"
+                        }
+                    ]
+                }
+            ],
+            "OwnerId": "644254486605",
+            "GroupId": "sg-0099b2d88f3f20f8f",
+            "IpPermissionsEgress": [],
+            "VpcId": "vpc-04a10d7eadb270e98"
+        },
+        {
+            "Description": "default VPC security group",
+            "GroupName": "default",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "-1",
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [],
+                    "UserIdGroupPairs": [
+                        {
+                            "GroupId": "sg-0281a33846233c3b1",
+                            "UserId": "644254486605"
+                        }
+                    ]
+                }
+            ],
+            "OwnerId": "644254486605",
+            "GroupId": "sg-0281a33846233c3b1",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [],
+                    "UserIdGroupPairs": []
+                }
+            ],
+            "VpcId": "vpc-04a10d7eadb270e98"
+        }
+    ]
+}

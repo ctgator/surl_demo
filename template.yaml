@@ -1,0 +1,113 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Resources:
+  ImageServerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      CodeUri: ./path_to_zip_file
+      Environment:
+        Variables:
+          DATABASE_HOST: !GetAtt ImageServerDB.Endpoint.Address
+          DATABASE_NAME: !Ref DatabaseNameSecret
+          DATABASE_USER: !Ref DatabaseUserSecret
+          DATABASE_PASSWORD: !Ref DatabasePasswordSecret
+          S3_BUCKET_NAME: !Ref S3BucketNameSecret
+          AWS_ACCESS_KEY_ID: !Ref AWSAccessKeySecret
+          AWS_SECRET_ACCESS_KEY: !Ref AWSSecretKeySecret
+      Role: !GetAtt ImageServerRole.Arn
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - AWSLambdaVPCAccessExecutionRole
+
+  ImageServerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: ImageServerAccessPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - rds-db:connect
+                Resource: !GetAtt ImageServerDB.Arn
+              - Effect: Allow
+                Action:
+                  - s3:GetObject
+                  - s3:PutObject
+                Resource: !Sub arn:aws:s3:::${ImageStorageBucket}/*
+
+  ImageServerDB:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceClass: db.t3.micro
+      Engine: postgres
+      MasterUsername: !Ref DatabaseUserSecret
+      MasterUserPassword: !Ref DatabasePasswordSecret
+      AllocatedStorage: 20
+      PubliclyAccessible: false
+
+  ImageStorageBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: imageStorage
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  # Secrets in AWS Secrets Manager
+  DatabaseNameSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: DatabaseNameSecret
+      Description: Database name for ImageServerDB
+      SecretString: '{"database_name":"imageServerDB"}'
+
+  DatabaseUserSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: DatabaseUserSecret
+      Description: Database username for ImageServerDB
+      SecretString: '{"database_user":"admin"}'
+
+  DatabasePasswordSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: DatabasePasswordSecret
+      Description: Database password for ImageServerDB
+      GenerateSecretString:
+        PasswordLength: 16
+        ExcludeCharacters: '"@/\'
+
+  S3BucketNameSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: S3BucketNameSecret
+      Description: S3 bucket name for ImageStorage
+      SecretString: '{"bucket_name":"imageStorage"}'
+
+  AWSAccessKeySecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: AWSAccessKeySecret
+      Description: AWS Access Key for the application
+      SecretString: '{"access_key_id":"<your-access-key-id>"}'
+
+  AWSSecretKeySecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: AWSSecretKeySecret
+      Description: AWS Secret Key for the application
+      SecretString: '{"secret_access_key":"<your-secret-access-key>"}'
